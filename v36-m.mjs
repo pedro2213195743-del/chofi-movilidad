@@ -77,6 +77,6 @@ const mk = `if (window.RutaNative) document.documentElement.classList.add("nativ
 html = html.slice(0, ce) + NL + "  " + ot + NL + js + NL + ct + NL + html.slice(html.indexOf("</body>"));
 write("site/index.html", html);
 let g = read("gen-android-v36.mjs");
-g = rep(rep(g, `versionCode = 24`, `versionCode = 26, `versionName = "36.3.0"`, `versionName = "36.5.0"`);
+g = rep(rep(g, "versionCode = 24", "versionCode = 26"), 'versionName = "36.3.0"', 'versionName = "36.5.0"');
 write("gen-android-v36.mjs", g);
 console.log("v36-m OK", html.length, g.length);
