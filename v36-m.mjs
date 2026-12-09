@@ -66,6 +66,8 @@ return { it: it, sc: sc };
 js = must(js, oldScoreBlk, newScoreBlk, "scFix");
 js = must(js, `showToast(dp.channel==="whatsapp_real"?"💬":"📲",dp.channel==="whatsapp_real"?"Código enviado por WhatsApp":"SMS enviado a tu teléfono","Revisa los mensajes en +52 "+tPh);`, ``, "noOtpToast1");
 js = must(js, `showToast("✅","Teléfono verificado","+52 "+tPh);`, ``, "noOtpToast2");
+js = must(js, `+ (okOtpP ? ' · OTP ✅' : '')`, ``, "rmOtpBadgeP");
+js = must(js, `+ (okOtpD ? ' · OTP ✅' : '')`, ``, "rmOtpBadgeD");
 js = must(js, `st.otpDeliveryNote=dp.channel==="whatsapp_real"?("💬 Código enviado a tu WhatsApp +52 "+tPh+"."):("📲 SMS real enviado a tu celular +52 "+tPh+". Revisa tu app de Mensajes SMS.");`, `st.otpDeliveryNote="📲 Código enviado únicamente por SMS a +52 "+tPh+". Revisa tu app de Mensajes.";`, "smsOnlyNote");
 write("/tmp/ruta-combined-check.js", js);
 let html = read("site/index.html");
@@ -75,6 +77,6 @@ const mk = `if (window.RutaNative) document.documentElement.classList.add("nativ
 html = html.slice(0, ce) + NL + "  " + ot + NL + js + NL + ct + NL + html.slice(html.indexOf("</body>"));
 write("site/index.html", html);
 let g = read("gen-android-v36.mjs");
-g = rep(rep(g, `versionCode = 24`, `versionCode = 25`), `versionName = "36.3.0"`, `versionName = "36.4.0"`);
+g = rep(rep(g, `versionCode = 24`, `versionCode = 26, `versionName = "36.3.0"`, `versionName = "36.5.0"`);
 write("gen-android-v36.mjs", g);
 console.log("v36-m OK", html.length, g.length);
