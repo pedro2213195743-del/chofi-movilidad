@@ -97,6 +97,8 @@ await import("./v36-j.mjs");
 await import("./v36-k.mjs");
 await import("./v36-l.mjs");
 await import("./v36-m.mjs");
-
+await import("./v36-n.mjs");
+await import("./v36-o.mjs");
+await import("./v36-p.mjs");
 write("/tmp/ruta-combined-check.js", rep(read("/tmp/ruta-combined-check.js"), '"v36.0.0"', '"v35.1.0"'));
 write("site/index.html", rep(read("site/index.html"), '"v36.0.0"', '"v35.1.0"'));
