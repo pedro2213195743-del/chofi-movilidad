@@ -83,3 +83,4 @@ const mk = `if (window.RutaNative) document.documentElement.classList.add("nativ
 html = html.slice(0, ce) + NL + "  " + ot + NL + js + NL + ct + NL + html.slice(html.indexOf("</body>"));
 write("site/index.html", html);
 console.log("v36-z4 keyboard visibility OK", html.length);
+await import("./v36-z5.mjs");
