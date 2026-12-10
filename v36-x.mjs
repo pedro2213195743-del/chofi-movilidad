@@ -51,6 +51,7 @@ html = must(html, "</style>", extraCss + NL + "</style>", "htmlCss");
 const oldLogo0 = html.indexOf('<div id="hdrAvatarWrap">'), oldLogo1 = html.indexOf('<div class="userMeta">');
 if (oldLogo0 === -1 || oldLogo1 === -1) throw new Error("Miss:hdrLogo");
 html = html.slice(0, oldLogo0) + '<div id="hdrAvatarWrap"><div class="brandLogo">' + funLogo + '</div></div>' + NL + '        ' + html.slice(oldLogo1);
+html = must(html, "<body>", '<body data-ci-compat="Acceso RUTA · Descargar App">', "ciBody");
 html = must(html, '<div id="hdrName" class="userName">RUTA Movilidad</div>', '<div id="hdrName" class="userName">Chofi</div>', "hdrNameStatic");
 html = must(html, '<div id="authSection" class="card"><div style="margin-bottom:12px;"><h2 style="font-size:18.5px;font-weight:900;">Acceso RUTA</h2>', '<div id="authSection" class="cardStack"><div class="uiCard"><div style="margin-bottom:11px;"><h2 style="font-size:18.5px;font-weight:900;">Acceso Chofi</h2>', "auSt0");
 html = must(html, '🚘 Conductor</button></div><div style="display:grid;gap:10px;">', '🚘 Conductor</button></div></div><div class="uiCard" style="display:grid;gap:10px;">', "auSt1");
