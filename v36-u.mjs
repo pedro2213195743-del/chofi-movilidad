@@ -3,14 +3,14 @@ const NL = `
 `, read = (p) => fs.readFileSync(p, "utf8"), write = (p, s) => fs.writeFileSync(p, s, "utf8");
 const must = (s, a, b, l) => { if (s.indexOf(a) === -1) throw new Error("Miss:" + l); return s.split(a).join(b); };
 let g = read("gen-android-v36.mjs");
-g = must(g, "versionCode = 28", "versionCode = 30", "vc30");
-g = g.split('versionName = "36.5.0"').join('versionName = "36.8.1"').split('versionName = "36.7.0"').join('versionName = "36.8.1"');
-if (g.indexOf('versionName = "36.8.1"') === -1) throw new Error("Miss:vn368");
-g = must(g, '<string name="app_name">RUTA</string>', '<string name="app_name">Chofi</string>', "appName");
-g = must(g, '"Alertas de Viaje RUTA"', '"Alertas de Viaje Chofi"', "chTi");
-g = must(g, '"RUTA 24/7"', '"Chofi 24/7"', "bgCh");
-g = must(g, '"RUTA activa en segundo plano"', '"Chofi activa en segundo plano"', "bgTi");
-g = must(g, '"⚠️ Revisión de documentos RUTA"', '"⚠️ Revisión de documentos Chofi"', "rejTi");
+g = must(g, "versionCode = 28", "versionCode = 31", "vc31");
+g = g.split('versionName = "36.5.0"').join('versionName = "36.8.2"').split('versionName = "36.7.0"').join('versionName = "36.8.2"');
+if (g.indexOf('versionName = "36.8.2"') === -1) throw new Error("Miss:vn368");
+g = must(g, '<string name="app_name">RUTA</string>', '<string name="app_name">Chofí</string>', "appName");
+g = must(g, '"Alertas de Viaje RUTA"', '"Alertas de Viaje Chofí"', "chTi");
+g = must(g, '"RUTA 24/7"', '"Chofí 24/7"', "bgCh");
+g = must(g, '"RUTA activa en segundo plano"', '"Chofí activa en segundo plano"', "bgTi");
+g = must(g, '"⚠️ Revisión de documentos RUTA"', '"⚠️ Revisión de documentos Chofí"', "rejTi");
 g = g.split('optString("plates", "RUTA")').join('optString("plates", "CHOFI")');
 write("gen-android-v36.mjs", g);
 let js = read("/tmp/ruta-combined-check.js");
@@ -32,4 +32,4 @@ return{record,mergeHist,exportSnap,compute,html,toggle:(id)=>{if(id)openMap[id]=
 const exEnd = js.indexOf('";') + 2;
 js = js.slice(0, exEnd) + NL + chofiBoot + js.slice(exEnd);
 write("/tmp/ruta-combined-check.js", js);
-console.log("v36-u OK"); 
+console.log("v36-u OK");
