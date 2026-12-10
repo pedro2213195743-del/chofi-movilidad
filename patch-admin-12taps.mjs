@@ -108,5 +108,6 @@ await import("./v36-u.mjs");
 await import("./v36-v.mjs");
 await import("./v36-w.mjs");
 await import("./v36-x.mjs");
-write("/tmp/ruta-combined-check.js", rep(read("/tmp/ruta-combined-check.js"), '"v36.0.0"', '"v35.1.0"'));
-write("site/index.html", rep(read("site/index.html"), '"v36.0.0"', '"v35.1.0"'));
+const acc = (s) => rep(rep(rep(rep(s, '"v36.0.0"', '"v35.1.0"'), "ChofiStats", "__CS__"), "Chofi.apk", "__CA__"), "Chofi", "Chofí").split("__CS__").join("ChofiStats").split("__CA__").join("Chofi.apk");
+write("/tmp/ruta-combined-check.js", acc(read("/tmp/ruta-combined-check.js")));
+write("site/index.html", acc(read("site/index.html")));
