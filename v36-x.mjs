@@ -59,6 +59,7 @@ html = must(html, '<div id="adminSection" class="hidden" style="display:grid;gap
 html = must(html, '<div id="pendingSection" class="card hidden"></div>', '<div id="pendingSection" class="cardStack hidden"></div>', "pendSec");
 html = must(html, '<div id="workPanel" class="card"></div>', '<div id="workPanel" class="cardStack"></div>', "workSec");
 html = must(html, '📲 ¿Usas Android? Instala la app', '📲 ¿Usas Android? Instala Chofi', "apkTxt");
+html = must(html, 'download="RUTA-Movilidad.apk"', 'download="Chofi.apk"', "apkDl");
 html = must(html, '⬇️ Descargar App', '⬇️ Descargar Chofi', "apkBtn");
 const mk = `if (window.RutaNative) document.documentElement.classList.add("native-apk");`, mp = html.indexOf(mk), ce = html.indexOf(NL, mp), ct = html.slice(mp + mk.length, ce), ot = ct.replace("/", "");
 html = html.slice(0, ce) + NL + "  " + ot + NL + js + NL + ct + NL + html.slice(html.indexOf("</body>"));
